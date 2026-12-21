@@ -33,15 +33,19 @@ def add_heart(menu_name):
 
 # 6. 메뉴를 한 줄씩 보여 주기: [그림] [메뉴 이름] [하트 버튼]
 for menu, image_url in menus.items():
-    col_img, col_name, col_btn = st.columns([2, 3, 2], vertical_alignment="center")
+    # 세 칸으로 나눕니다. (구버전에서도 동작하도록 vertical_alignment는 쓰지 않았어요.)
+    col_img, col_name, col_btn = st.columns([2, 3, 2])
 
     with col_img:
-        st.image(image_url, use_container_width=True)
+        # 그림을 칸 너비에 맞춰 보여 줍니다.
+        st.image(image_url, use_column_width=True)
 
     with col_name:
+        # 메뉴 이름을 글자로 보여 줍니다.
         st.write(f"### {menu}")
 
     with col_btn:
+        # 버튼 글자에 현재 하트 수를 함께 표시합니다.
         count = st.session_state["hearts"][menu]
         st.button(
             f"❤️ {count}",
